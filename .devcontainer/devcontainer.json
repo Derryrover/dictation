@@ -6,7 +6,10 @@
 	"image": "mcr.microsoft.com/devcontainers/typescript-node:5-26-trixie",
 	"features": {
 		"ghcr.io/devcontainers-extra/features/caddy:1": {}
-	}
+	},
+	"mounts": [
+		"source=keet-node-modules,target=${containerWorkspaceFolder}/node_modules,type=volume"
+	]
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	// "features": {},
