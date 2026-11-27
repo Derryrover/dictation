@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keet transcript client</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">Keet broadcast client</p>
+          <h1>Live transcript</h1>
+        </div>
+        <p id="status" class="status" data-state="waiting">Waiting for Keet…</p>
+      </header>
+
+      <section class="transcript" aria-live="polite" aria-label="Live transcription">
+        <span id="mature-text"></span>
+        <span id="immature-text" class="immature"></span>
+        <span id="empty-state" class="empty-state">The transcript will appear here.</span>
+      </section>
+
+      <footer>
+        <span id="session">No active session</span>
+        <span id="revision">Revision —</span>
+      </footer>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
