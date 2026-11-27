@@ -175,6 +175,34 @@ src/
     └── model/
 ```
 
+## Receiving live transcription in another browser app
+
+Keet publishes v4 transcript snapshots to the same-origin
+`keet-transcription` `BroadcastChannel`. A receiver keeps separate confirmed
+and pending regions:
+
+```ts
+import {
+  TranscriptReceiver,
+  type TranscriptReceiverState,
+} from './lib/transcription';
+
+const receiver = new TranscriptReceiver((state: TranscriptReceiverState) => {
+  confirmedElement.textContent = state.matureText;
+  pendingElement.textContent = state.immatureText;
+});
+```
+
+Every update is a complete snapshot. `immatureText` is replaceable and can
+change after it appears; `matureText` is finalized. `sessionId`, `startedAt`,
+and `revision` identify stale updates, while `status: "ended"` indicates that
+the final snapshot has no pending text. A receiver that opens after
+transcription starts requests the publisher's latest snapshot automatically.
+
+`BroadcastChannel` is limited to pages with the same origin. A different
+origin or remote application should relay the same `TranscriptUpdate` schema
+through WebSocket or another server transport.
+
 ## Tech Stack
 
 | Area | Technology |

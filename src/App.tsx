@@ -5,7 +5,7 @@ import { getModelDisplayName, MODELS } from './components/ModelLoadingOverlay';
 import type { TranscriptViewTab } from './components/TranscriptionDisplay';
 import { AudioEngine } from './lib/audio';
 import { MelWorkerClient } from './lib/audio/MelWorkerClient';
-import { TranscriptionWorkerClient } from './lib/transcription';
+import { TranscriptPublisher, TranscriptionWorkerClient } from './lib/transcription';
 import { HybridVAD } from './lib/vad';
 import { WindowBuilder } from './lib/transcription/WindowBuilder';
 import { BufferWorkerClient } from './lib/buffer';
@@ -409,6 +409,7 @@ const App: Component = () => {
   const [mergedSplitRatio, setMergedSplitRatio] = createSignal(initialMergedSplitRatio);
   const [debugPanelHeight, setDebugPanelHeight] = createSignal(initialDebugPanelHeight);
   const [settingsReadyForPersist, setSettingsReadyForPersist] = createSignal(false);
+  const transcriptPublisher = new TranscriptPublisher();
   let settingsSaveTimeout: number | undefined;
   let onResize: (() => void) | undefined;
   let onBeforeUnload: (() => void) | undefined;
@@ -736,6 +737,7 @@ const App: Component = () => {
     flushSettingsSave();
     visualizationUnsubscribe?.();
     cleanupV4Pipeline();
+    transcriptPublisher.close();
     melClient?.dispose();
     workerClient?.dispose();
     audioEngine?.dispose();
@@ -835,6 +837,7 @@ const App: Component = () => {
               utterancesProcessed: flushResult.stats?.utterancesProcessed || 0,
             });
           });
+          transcriptPublisher.publish(flushResult.matureText, flushResult.immatureText);
           // Advance window builder cursor
           windowBuilder.advanceMatureCursorByTime(flushResult.matureCursorTime);
         }
@@ -966,6 +969,7 @@ const App: Component = () => {
           });
         }
       });
+      transcriptPublisher.publish(result.matureText, result.immatureText);
 
       // Advance cursor if merger advanced it
       if (shouldAdvanceCursor) {
@@ -1029,18 +1033,18 @@ const App: Component = () => {
         if (windowUnsubscribe) windowUnsubscribe();
         if (melChunkUnsubscribe) melChunkUnsubscribe();
         cleanupV4Pipeline();
-
+        let finalText = '';
         if (workerClient) {
           const final = await workerClient.finalize();
-          let text = '';
           if ('text' in final && typeof final.text === 'string') {
-            text = final.text;
+            finalText = final.text;
           } else if ('fullText' in final && typeof final.fullText === 'string') {
-            text = final.fullText;
+            finalText = final.fullText;
           }
-          appStore.setTranscript(text);
+          appStore.setTranscript(finalText);
           appStore.setPendingText('');
         }
+        transcriptPublisher.end(finalText || appStore.transcript());
 
         melClient?.reset();
         audioEngine?.reset();
@@ -1065,6 +1069,9 @@ const App: Component = () => {
         }
 
         const mode = appStore.transcriptionMode();
+        if (mode === 'v4-utterance') {
+          transcriptPublisher.beginSession();
+        }
 
         // v4 mode: Always start audio capture, mel preprocessing, and VAD
         // Inference only runs when model is ready (checked in v4Tick)
