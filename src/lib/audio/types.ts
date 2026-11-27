@@ -34,6 +34,8 @@ export interface AudioEngineConfig {
     maxSegmentDuration: number;
     /** Preferred device ID (optional) */
     deviceId?: string;
+    /** Audio capture source (computer audio by default) */
+    source?: 'display' | 'microphone';
 
     // Advanced VAD properties matching legacy UI project
     lookbackDuration?: number;

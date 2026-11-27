@@ -94,6 +94,7 @@ export class AudioEngine implements IAudioEngine {
             minSpeechDuration: 240, // Match legacy UI project
             minSilenceDuration: 400, // Match legacy UI project
             maxSegmentDuration: 4.8, // Match legacy UI project
+            source: 'display',
 
             // Advanced VAD defaults
             lookbackDuration: 0.120,
@@ -153,19 +154,36 @@ export class AudioEngine implements IAudioEngine {
                 this.mediaStream.getTracks().forEach(t => t.stop());
             }
 
-            const constraints: MediaStreamConstraints = {
-                audio: {
-                    deviceId: this.deviceId ? { exact: this.deviceId } : undefined,
-                    channelCount: 1,
-                    echoCancellation: false,
-                    noiseSuppression: false,
-                    autoGainControl: false,
-                },
-            };
+            if (this.config.source === 'display') {
+                if (!navigator.mediaDevices.getDisplayMedia) {
+                    throw new Error('Computer audio capture is not supported by this browser.');
+                }
+                console.log('[AudioEngine] Requesting computer audio');
+                this.mediaStream = await navigator.mediaDevices.getDisplayMedia({
+                    video: true,
+                    audio: true,
+                });
+                if (this.mediaStream.getAudioTracks().length === 0) {
+                    this.mediaStream.getTracks().forEach(track => track.stop());
+                    this.mediaStream = null;
+                    throw new Error('No computer audio was shared. Select a tab or screen and enable “Share audio”.');
+                }
+                console.log('[AudioEngine] Computer audio stream acquired:', this.mediaStream.id);
+            } else {
+                const constraints: MediaStreamConstraints = {
+                    audio: {
+                        deviceId: this.deviceId ? { exact: this.deviceId } : undefined,
+                        channelCount: 1,
+                        echoCancellation: false,
+                        noiseSuppression: false,
+                        autoGainControl: false,
+                    },
+                };
 
-            console.log('[AudioEngine] Requesting microphone:', constraints);
-            this.mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
-            console.log('[AudioEngine] Microphone stream acquired:', this.mediaStream.id);
+                console.log('[AudioEngine] Requesting microphone:', constraints);
+                this.mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
+                console.log('[AudioEngine] Microphone stream acquired:', this.mediaStream.id);
+            }
         } catch (err) {
             console.error('[AudioEngine] Failed to get media stream:', err);
             throw err;
@@ -352,6 +370,10 @@ export class AudioEngine implements IAudioEngine {
         if (this.audioContext?.state === 'running') {
             this.audioContext.suspend();
         }
+        if (this.config.source === 'display' && this.mediaStream) {
+            this.mediaStream.getTracks().forEach(track => track.stop());
+            this.mediaStream = null;
+        }
     }
 
     /**
@@ -507,6 +529,7 @@ export class AudioEngine implements IAudioEngine {
 
     async setDevice(deviceId: string): Promise<void> {
         this.deviceId = deviceId;
+        this.config.source = 'microphone';
         await this.init();
 
         // Reconnect if running

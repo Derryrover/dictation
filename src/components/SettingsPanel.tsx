@@ -336,13 +336,20 @@ export const SettingsContent: Component<SettingsContentProps> = (props) => {
           <h3 class="text-[10px] font-bold uppercase tracking-widest text-[var(--color-earthy-soft-brown)]">Audio input</h3>
           <select
             class="w-full text-sm bg-transparent border-b border-[var(--color-earthy-sage)]/40 px-0 py-1.5 text-[var(--color-earthy-dark-brown)] focus:outline-none focus:border-[var(--color-earthy-muted-green)]"
-            value={appStore.selectedDeviceId()}
+            value={appStore.audioSource() === 'display' ? '__display__' : appStore.selectedDeviceId()}
             onInput={(e) => {
-              const id = (e.target as HTMLSelectElement).value;
-              appStore.setSelectedDeviceId(id);
-              props.onDeviceSelect?.(id);
+              const value = (e.target as HTMLSelectElement).value;
+              if (value === '__display__') {
+                appStore.setAudioSource('display');
+                props.audioEngine?.updateConfig({ source: 'display' });
+                return;
+              }
+              appStore.setAudioSource('microphone');
+              appStore.setSelectedDeviceId(value);
+              props.onDeviceSelect?.(value);
             }}
           >
+            <option value="__display__">Computer audio (speaker)</option>
             <For each={appStore.availableDevices()}>
               {(device) => (
                 <option value={device.deviceId}>

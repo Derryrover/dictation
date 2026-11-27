@@ -33,7 +33,11 @@ describe('settingsStorage', () => {
         encoderQuant: 'fp16',
         decoderQuant: 'int8',
       },
-      audio: { selectedDeviceId: 'device-1', selectedDeviceLabel: 'Mic 1' },
+      audio: {
+        source: 'microphone',
+        selectedDeviceId: 'device-1',
+        selectedDeviceLabel: 'Mic 1',
+      },
       ui: {
         widgetPosition: { x: 12, y: 18 },
         debugPanel: { visible: true, height: 9999 },
@@ -55,6 +59,7 @@ describe('settingsStorage', () => {
     expect(loaded.model?.backend).toBeUndefined();
     expect(loaded.model?.encoderQuant).toBe('fp16');
     expect(loaded.model?.decoderQuant).toBe('int8');
+    expect(loaded.audio?.source).toBe('microphone');
     expect(loaded.audio?.selectedDeviceId).toBe('device-1');
     expect(loaded.ui?.widgetPosition).toEqual({ x: 12, y: 18 });
     expect(loaded.ui?.debugPanel?.visible).toBe(true);

@@ -562,6 +562,7 @@ const App: Component = () => {
         decoderQuant: appStore.decoderQuant(),
       },
       audio: {
+        source: appStore.audioSource(),
         selectedDeviceId,
         selectedDeviceLabel: selectedDevice?.label,
       },
@@ -708,6 +709,7 @@ const App: Component = () => {
       appStore.setErrorMessage(msg);
     };
 
+    if (persistedAudio?.source) appStore.setAudioSource(persistedAudio.source);
     void appStore.refreshDevices({
       preferredDeviceId: persistedAudio?.selectedDeviceId,
       preferredDeviceLabel: persistedAudio?.selectedDeviceLabel,
@@ -1051,10 +1053,14 @@ const App: Component = () => {
           audioEngine = new AudioEngine({
             sampleRate: 16000,
             deviceId: appStore.selectedDeviceId(),
+            source: appStore.audioSource(),
           });
           setAudioEngineSignal(audioEngine);
         } else {
-          audioEngine.updateConfig({ deviceId: appStore.selectedDeviceId() });
+          audioEngine.updateConfig({
+            deviceId: appStore.selectedDeviceId(),
+            source: appStore.audioSource(),
+          });
           audioEngine.reset();
         }
 
@@ -1473,7 +1479,7 @@ const App: Component = () => {
                 onLocalLoad={handleLocalLoad}
                 onOpenDebug={() => appStore.setShowDebugPanel(true)}
                 onDeviceSelect={(id) => {
-                  if (audioEngine) audioEngine.updateConfig({ deviceId: id });
+                  if (audioEngine) audioEngine.updateConfig({ deviceId: id, source: 'microphone' });
                 }}
                 audioEngine={audioEngineSignal() ?? undefined}
                 expandUp={settingsExpandUp}

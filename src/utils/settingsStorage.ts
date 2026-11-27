@@ -30,6 +30,7 @@ export interface PersistedSettings {
     decoderQuant?: 'int8' | 'fp32' | 'fp16';
   };
   audio?: {
+    source?: 'display' | 'microphone';
     selectedDeviceId?: string;
     selectedDeviceLabel?: string;
   };
@@ -161,10 +162,14 @@ const sanitizeSettings = (value: unknown): PersistedSettings => {
 
   const audio = isRecord(value.audio) ? value.audio : null;
   if (audio) {
+    const source = audio.source === 'display' || audio.source === 'microphone'
+      ? audio.source
+      : undefined;
     const selectedDeviceId = readString(audio.selectedDeviceId);
     const selectedDeviceLabel = readString(audio.selectedDeviceLabel);
-    if (selectedDeviceId || selectedDeviceLabel) {
+    if (source || selectedDeviceId || selectedDeviceLabel) {
       settings.audio = {};
+      if (source) settings.audio.source = source;
       if (selectedDeviceId) settings.audio.selectedDeviceId = selectedDeviceId;
       if (selectedDeviceLabel) settings.audio.selectedDeviceLabel = selectedDeviceLabel;
     }

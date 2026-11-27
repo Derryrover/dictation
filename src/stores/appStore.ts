@@ -80,6 +80,7 @@ export function createAppStore() {
   const [sessionDuration, setSessionDuration] = createSignal(0);
   const [availableDevices, setAvailableDevices] = createSignal<MediaDeviceInfo[]>([]);
   const [selectedDeviceId, setSelectedDeviceId] = createSignal('');
+  const [audioSource, setAudioSource] = createSignal<'display' | 'microphone'>('display');
 
   let timerInterval: number | undefined;
 
@@ -316,6 +317,7 @@ export function createAppStore() {
     recordingState,
     availableDevices,
     selectedDeviceId,
+    audioSource,
     sessionDuration,
     modelState,
     selectedModelId,
@@ -370,6 +372,7 @@ export function createAppStore() {
     setSessionDuration,
     setAvailableDevices,
     setSelectedDeviceId,
+    setAudioSource,
     setModelState,
     setSelectedModelId,
     setModelRevision,
