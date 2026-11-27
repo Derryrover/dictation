@@ -15,8 +15,9 @@ import type {
   QuantizationMode,
 } from './types';
 
-// Default model configuration (Parakeet TDT 0.6B)
-const DEFAULT_MODEL_ID = 'parakeet-tdt-0.6b-v2';
+// Default to the multilingual Parakeet TDT variant. The model auto-detects
+// supported languages, so no language-specific runtime configuration is needed.
+const DEFAULT_MODEL_ID = 'parakeet-tdt-0.6b-v3';
 const DEFAULT_MODEL_REVISION = 'main';
 
 const CACHE_NAME = 'keet-model-cache-v1';

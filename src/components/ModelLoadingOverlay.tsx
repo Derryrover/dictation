@@ -39,7 +39,7 @@ export const MODELS = [
     {
         id: 'parakeet-tdt-0.6b-v3',
         name: 'Parakeet TDT 0.6 v3',
-        desc: 'Parakeet TDT 0.6 v3 (Multilingual)',
+        desc: '13 languages · automatic language detection',
         repoId: 'ysdede/parakeet-tdt-0.6b-v3-onnx',
     },
 ];

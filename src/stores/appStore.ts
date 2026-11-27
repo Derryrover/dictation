@@ -85,7 +85,7 @@ export function createAppStore() {
 
   // Model state
   const [modelState, setModelState] = createSignal<ModelState>('unloaded');
-  const [selectedModelId, setSelectedModelId] = createSignal('parakeet-tdt-0.6b-v2');
+  const [selectedModelId, setSelectedModelId] = createSignal('parakeet-tdt-0.6b-v3');
   const [modelRevision, setModelRevision] = createSignal(defaultModelRevision);
   const [modelBackendMode, setModelBackendMode] = createSignal<'webgpu-hybrid' | 'wasm'>('webgpu-hybrid');
   // First-run defaults (when nothing is restored): WebGPU-hybrid + encoder/decoder fp16.

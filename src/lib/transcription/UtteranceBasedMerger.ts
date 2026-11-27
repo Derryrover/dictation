@@ -129,7 +129,7 @@ interface CreateResultContext {
     usedPreciseTimestamps?: boolean;
 }
 
-const SENTENCE_END_RE = /[.!?]$/;
+const SENTENCE_END_RE = /[.!?。！？؟।]$/u;
 
 /** Merges utterance-level ASR outputs into mature and immature sentence streams. */
 export class UtteranceBasedMerger {
@@ -275,7 +275,7 @@ export class UtteranceBasedMerger {
             }
         }
 
-        const heuristic = trimmed.match(/[^.!?]+[.!?]+|[^.!?]+$/g) ?? [trimmed];
+        const heuristic = trimmed.match(/[^.!?。！？؟।]+[.!?。！？؟।]+|[^.!?。！？؟।]+$/gu) ?? [trimmed];
         return {
             sentences: heuristic.map((s) => s.trim()).filter((s) => s.length > 0),
             detectionMethod: 'heuristic',

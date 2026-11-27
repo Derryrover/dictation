@@ -290,7 +290,7 @@ export class SentenceBoundaryDetector {
         const results: SentenceEndingWord[] = [];
         for (let i = 0; i < words.length; i++) {
             const word = words[i];
-            if (/[.?!]$/.test(word.text)) {
+            if (/[.?!。！？؟।]$/u.test(word.text)) {
                 results.push({
                     ...word,
                     wordIndex: i,

@@ -61,7 +61,7 @@ export class ModelService {
 
             // Create model instance with progress callback
             this.model = await ParakeetModel.fromPretrained(
-                this.config.modelId || 'ysdede/parakeet-tdt-0.6b-v2-onnx',
+                this.config.modelId || 'ysdede/parakeet-tdt-0.6b-v3-onnx',
                 {
                     device: this.backend,
                     progress_callback: (info: any) => {

@@ -14,6 +14,7 @@ Keet is a SolidJS + Vite web app that runs NeMo Parakeet-family ASR models via O
 Core capabilities:
 
 - Browser-native, zero-backend transcription
+- Multilingual Parakeet TDT v3 support with automatic language detection
 - Worker-based audio and inference pipeline
 - Utterance-based streaming merge (mature + in-progress text)
 - Hybrid VAD approach: fast energy VAD for UI + TEN-VAD (WASM) for inference decisions
