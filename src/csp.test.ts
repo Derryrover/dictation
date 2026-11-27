@@ -28,6 +28,7 @@ describe('Content Security Policy', () => {
     // Check specific allowances
     expect(content).toContain('https://huggingface.co');
     expect(content).toContain('https://*.hf.co');
+    expect(content).not.toContain('https://api.github.com');
     expect(content).toContain('blob:'); // For workers
     expect(content).toContain("worker-src 'self' blob:");
   });
