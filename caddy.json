@@ -1,0 +1,48 @@
+{
+  "admin": {
+    "listen": "localhost:2019"
+  },
+  "apps": {
+    "http": {
+      "servers": {
+        "dev-server": {
+          "listen": [":8081"],
+          "routes": [
+            {
+              "match": [
+                {
+                  "path": ["/keet", "/keet/*"]
+                }
+              ],
+              "handle": [
+                {
+                  "handler": "rewrite"
+                },
+                {
+                  "handler": "reverse_proxy",
+                  "upstreams": [
+                    {
+                      "dial": "127.0.0.1:5173"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "handle": [
+                {
+                  "handler": "reverse_proxy",
+                  "upstreams": [
+                    {
+                      "dial": "127.0.0.1:4200"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
