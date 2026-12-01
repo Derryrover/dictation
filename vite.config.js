@@ -73,8 +73,8 @@ try {
   httpsConfig = false;
 }
 
-// GitHub Pages project site is served at /keet/; set BASE_PATH in CI
-const base = process.env.BASE_PATH || '/';
+// Keet is served from /keet/ locally and on GitHub Pages unless overridden.
+const base = process.env.BASE_PATH || '/keet/';
 
 export default defineConfig({
   base,

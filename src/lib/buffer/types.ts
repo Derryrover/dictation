@@ -194,7 +194,7 @@ export interface TenVADConfig {
     hopSize: number;
     /** VAD detection threshold [0, 1] (default: 0.5) */
     threshold: number;
-    /** Path to WASM files (default: '/wasm/') */
+    /** Path to WASM files (defaults to the Vite base path plus 'wasm/'). */
     wasmPath?: string;
 }
 

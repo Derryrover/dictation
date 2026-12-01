@@ -45,7 +45,7 @@ export class TenVADWorkerClient {
         const cfg: TenVADConfig = {
             hopSize: config.hopSize ?? 256,
             threshold: config.threshold ?? 0.5,
-            wasmPath: config.wasmPath ?? '/wasm/',
+            wasmPath: config.wasmPath ?? `${import.meta.env.BASE_URL}wasm/`,
         };
         const result = await this.sendRequest('INIT', cfg);
         this.ready = true;

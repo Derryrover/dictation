@@ -89,6 +89,8 @@ npm install
 npm run dev
 ```
 
+The app is served at `http://localhost:5173/keet/` by default.
+
 ### Run with local `parakeet.js` source
 
 ```bash

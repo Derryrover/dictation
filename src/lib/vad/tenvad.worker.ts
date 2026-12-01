@@ -85,7 +85,7 @@ self.onmessage = async (e: MessageEvent<TenVADRequest>) => {
 async function handleInit(id: number, cfg: { hopSize: number; threshold: number; wasmPath?: string }): Promise<void> {
     hopSize = cfg.hopSize || 256;
     threshold = cfg.threshold || 0.5;
-    const wasmPath = cfg.wasmPath || '/wasm/';
+    const wasmPath = cfg.wasmPath || `${import.meta.env.BASE_URL}wasm/`;
 
     try {
         // Dynamic import of the WASM glue code from the public directory
